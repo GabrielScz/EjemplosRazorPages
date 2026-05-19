@@ -1,0 +1,289 @@
+﻿@page
+@model EjerciciosRazorP.Pages.ArregloModel
+@{
+    ViewData["Title"] = "Arreglo Estadistico";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f4f8;
+                min-height: 100vh;
+                padding: 40px 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .encabezado {
+                width: 100%;
+                max-width: 680px;
+                background-color: #2980b9;
+                border-radius: 10px 10px 0 0;
+                padding: 24px 30px;
+                color: white;
+                text-align: center;
+            }
+
+                .encabezado h1 {
+                    font-size: 24px;
+                    margin-bottom: 4px;
+                }
+
+                .encabezado p {
+                    font-size: 13px;
+                    opacity: 0.85;
+                }
+
+            .tarjeta {
+                background-color: white;
+                border-radius: 0 0 10px 10px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                padding: 30px;
+                width: 100%;
+                max-width: 680px;
+            }
+
+            input[type="submit"] {
+                display: block;
+                width: 100%;
+                padding: 12px;
+                background-color: #2980b9;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+
+                input[type="submit"]:hover {
+                    background-color: #1a6fa3;
+                }
+
+            .divisor {
+                border: none;
+                border-top: 1px solid #ecf0f1;
+                margin: 24px 0;
+            }
+
+            .seccion-titulo {
+                font-size: 12px;
+                font-weight: bold;
+                color: #7f8c8d;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+            }
+
+            .arreglo-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .celda {
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 6px;
+                font-weight: bold;
+                font-size: 14px;
+                border: 2px solid #2980b9;
+                color: #2980b9;
+                background-color: #f7fafd;
+            }
+
+                .celda.mediana {
+                    background-color: #f39c12;
+                    border-color: #e67e22;
+                    color: white;
+                }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+                margin-top: 4px;
+            }
+
+            .stat-card {
+                background-color: #f7fafd;
+                border: 1px solid #d5e8f5;
+                border-top: 3px solid #2980b9;
+                border-radius: 6px;
+                padding: 16px;
+                text-align: center;
+            }
+
+                .stat-card .etiqueta {
+                    font-size: 11px;
+                    color: #7f8c8d;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 8px;
+                }
+
+                .stat-card .valor {
+                    font-size: 30px;
+                    font-weight: bold;
+                    color: #2980b9;
+                }
+
+                .stat-card .detalle {
+                    font-size: 12px;
+                    color: #aaa;
+                    margin-top: 4px;
+                }
+
+            .moda-lista {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                justify-content: center;
+                margin-top: 4px;
+            }
+
+            .moda-badge {
+                background-color: #2980b9;
+                color: white;
+                border-radius: 20px;
+                padding: 4px 14px;
+                font-weight: bold;
+                font-size: 18px;
+            }
+
+            .sin-moda {
+                color: #aaa;
+                font-size: 13px;
+                margin-top: 6px;
+            }
+
+            .leyenda {
+                margin-top: 12px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 12px;
+                color: #7f8c8d;
+            }
+
+            .leyenda-box {
+                width: 16px;
+                height: 16px;
+                border-radius: 3px;
+                background-color: #f39c12;
+                flex-shrink: 0;
+            }
+    </style>
+</head>
+<body>
+    <div class="encabezado">
+        <h1>Arreglo Estadistico</h1>
+        <p>Genera 20 numeros aleatorios y calcula estadisticas basicas</p>
+    </div>
+
+    <div class="tarjeta">
+        <form method="post">
+            <input type="submit" value="Generar Nuevo Arreglo" />
+        </form>
+
+        @if (Model.Generado)
+        {
+            <hr class="divisor" />
+
+            <div class="seccion-titulo">Arreglo original (aleatorio)</div>
+            <div class="arreglo-grid">
+                @foreach (int num in Model.ArregloOriginal)
+                {
+                    <div class="celda">@num</div>
+                }
+            </div>
+
+            <hr class="divisor" />
+
+            <div class="seccion-titulo">Arreglo ordenado</div>
+            <div class="arreglo-grid">
+                @for (int i = 0; i < Model.ArregloOrdenado.Length; i++)
+                {
+                    bool esMediana = false;
+                    int len = Model.ArregloOrdenado.Length;
+
+                    if (len % 2 == 0)
+                        esMediana = (i == len / 2 - 1 || i == len / 2);
+                    else
+                        esMediana = (i == len / 2);
+
+                    <div class="celda @(esMediana ? "mediana" : "")">
+                        @Model.ArregloOrdenado[i]
+                    </div>
+                }
+            </div>
+
+            <div class="leyenda">
+                <div class="leyenda-box"></div>
+                <span>Valores usados para calcular la mediana</span>
+            </div>
+
+            <hr class="divisor" />
+
+            <div class="seccion-titulo">Resultados estadisticos</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="etiqueta">Suma</div>
+                    <div class="valor">@Model.Suma</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="etiqueta">Promedio</div>
+                    <div class="valor">@Model.Promedio.ToString("F2")</div>
+                    <div class="detalle">@Model.Suma / 20</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="etiqueta">Mediana</div>
+                    <div class="valor">@Model.Mediana.ToString("F1")</div>
+                    @if (Model.MedianaDosValores)
+                    {
+                        <div class="detalle">(@Model.Mediana1 + @Model.Mediana2) / 2</div>
+                    }
+                    else
+                    {
+                        <div class="detalle">Valor central</div>
+                    }
+                </div>
+
+                <div class="stat-card">
+                    <div class="etiqueta">Moda</div>
+                    @if (Model.Moda.Count == 0)
+                    {
+                        <div class="sin-moda">Sin moda<br />(todos distintos)</div>
+                    }
+                    else
+                    {
+                        <div class="moda-lista">
+                            @foreach (int m in Model.Moda)
+                            {
+                                <span class="moda-badge">@m</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</body>
+</html>

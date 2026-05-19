@@ -1,0 +1,266 @@
+﻿@page
+@model EjerciciosRazorP.Pages.CifradoCesarModel
+@{
+    ViewData["Title"] = "Cifrado Cesar";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f4f8;
+                min-height: 100vh;
+                padding: 40px 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .encabezado {
+                width: 100%;
+                max-width: 520px;
+                background-color: #2980b9;
+                border-radius: 10px 10px 0 0;
+                padding: 24px 30px;
+                color: white;
+                text-align: center;
+            }
+
+                .encabezado h1 {
+                    font-size: 24px;
+                    margin-bottom: 4px;
+                }
+
+                .encabezado p {
+                    font-size: 13px;
+                    opacity: 0.85;
+                }
+
+            .tarjeta {
+                background-color: white;
+                border-radius: 0 0 10px 10px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                padding: 30px;
+                width: 100%;
+                max-width: 520px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 6px;
+                font-weight: bold;
+                color: #2c3e50;
+                font-size: 14px;
+            }
+
+            input[type="text"],
+            input[type="number"] {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid #bdc3c7;
+                border-radius: 6px;
+                font-size: 15px;
+                margin-bottom: 18px;
+                color: #2c3e50;
+                outline: none;
+            }
+
+                input[type="text"]:focus,
+                input[type="number"]:focus {
+                    border-color: #2980b9;
+                }
+
+            .radio-grupo {
+                display: flex;
+                gap: 24px;
+                margin-bottom: 18px;
+            }
+
+                .radio-grupo label {
+                    font-weight: normal;
+                    color: #2c3e50;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    cursor: pointer;
+                }
+
+            input[type="submit"] {
+                width: 100%;
+                padding: 12px;
+                background-color: #2980b9;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+
+                input[type="submit"]:hover {
+                    background-color: #1a6fa3;
+                }
+
+            .resultado-box {
+                margin-top: 24px;
+                background-color: #f7fafd;
+                border: 1px solid #d5e8f5;
+                border-left: 4px solid #2980b9;
+                border-radius: 6px;
+                padding: 20px;
+                text-align: center;
+            }
+
+                .resultado-box .etiqueta {
+                    font-size: 12px;
+                    font-weight: bold;
+                    color: #7f8c8d;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 10px;
+                }
+
+            .resultado-texto {
+                font-size: 22px;
+                font-weight: bold;
+                color: #2980b9;
+                letter-spacing: 3px;
+                word-break: break-all;
+            }
+
+            .error {
+                color: #c0392b;
+                background-color: #fadbd8;
+                padding: 10px 14px;
+                border-radius: 6px;
+                margin-top: 12px;
+                font-size: 13px;
+            }
+
+            .divisor {
+                border: none;
+                border-top: 1px solid #ecf0f1;
+                margin: 24px 0;
+            }
+
+            .seccion-titulo {
+                font-size: 12px;
+                font-weight: bold;
+                color: #7f8c8d;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+            }
+
+            .alfabeto-info {
+                background-color: #f7fafd;
+                border: 1px solid #d5e8f5;
+                border-radius: 6px;
+                padding: 16px;
+                font-size: 13px;
+                color: #2c3e50;
+            }
+
+            .alfabeto-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-top: 10px;
+            }
+
+            .letra-box {
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #2980b9;
+                color: white;
+                border-radius: 4px;
+                font-weight: bold;
+                font-size: 13px;
+            }
+
+            .nota {
+                margin-top: 10px;
+                font-size: 12px;
+                color: #7f8c8d;
+                line-height: 1.5;
+            }
+    </style>
+</head>
+<body>
+    <div class="encabezado">
+        <h1>Cifrado Cesar</h1>
+        <p>Codifica y decodifica mensajes con el cifrado de Julio Cesar</p>
+    </div>
+
+    <div class="tarjeta">
+        <form method="post">
+            <label for="Mensaje">Mensaje:</label>
+            <input type="text" id="Mensaje" name="Mensaje"
+                   placeholder="Escribe el mensaje aqui..." value="@Model.Mensaje" required />
+
+            <label for="N">Valor de N (desplazamiento):</label>
+            <input type="number" id="N" name="N" min="1" max="24"
+                   placeholder="Ej: 3" value="@Model.N" required />
+
+            <label>Operacion:</label>
+            <div class="radio-grupo">
+                <label>
+                    <input type="radio" name="Operacion" value="cifrar"
+                    @(Model.Operacion == "cifrar" ? "checked" : "") />
+                    Cifrar
+                </label>
+                <label>
+                    <input type="radio" name="Operacion" value="descifrar"
+                    @(Model.Operacion == "descifrar" ? "checked" : "") />
+                    Descifrar
+                </label>
+            </div>
+
+            <input type="submit" value="Procesar Mensaje" />
+        </form>
+
+        @if (!ModelState.IsValid)
+        {
+            <div class="error">Ingresa un mensaje y un valor de N valido.</div>
+        }
+
+        @if (Model.Procesado)
+        {
+            string etiqueta = Model.Operacion == "cifrar" ? "Mensaje Cifrado" : "Mensaje Descifrado";
+            <div class="resultado-box">
+                <div class="etiqueta">@etiqueta</div>
+                <div class="resultado-texto">@Model.Resultado</div>
+            </div>
+        }
+
+        <hr class="divisor" />
+
+        <div class="seccion-titulo">Alfabeto latino (25 letras)</div>
+        <div class="alfabeto-info">
+            <div class="alfabeto-grid">
+                @foreach (char letra in new char[] { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'X', 'Y', 'Z' })
+                {
+                    <span class="letra-box">@letra</span>
+                }
+            </div>
+            <p class="nota">
+                El alfabeto latino no incluye la letra W.<br />
+                Con N=3: A→D, X→A, Y→B, Z→C (rotacion circular).
+            </p>
+        </div>
+    </div>
+</body>
+</html>

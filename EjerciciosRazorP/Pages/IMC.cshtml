@@ -1,0 +1,281 @@
+﻿@page
+@model EjerciciosRazorP.Pages.IMCModel
+@{
+    ViewData["Title"] = "Calculadora de IMC";
+}
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f0f4f8;
+                min-height: 100vh;
+                padding: 40px 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .encabezado {
+                width: 100%;
+                max-width: 520px;
+                background-color: #2980b9;
+                border-radius: 10px 10px 0 0;
+                padding: 24px 30px;
+                color: white;
+                text-align: center;
+            }
+
+                .encabezado h1 {
+                    font-size: 24px;
+                    margin-bottom: 4px;
+                }
+
+                .encabezado p {
+                    font-size: 13px;
+                    opacity: 0.85;
+                }
+
+            .tarjeta {
+                background-color: white;
+                border-radius: 0 0 10px 10px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                padding: 30px;
+                width: 100%;
+                max-width: 520px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 6px;
+                font-weight: bold;
+                color: #2c3e50;
+                font-size: 14px;
+            }
+
+            input[type="number"] {
+                width: 100%;
+                padding: 10px 12px;
+                border: 1px solid #bdc3c7;
+                border-radius: 6px;
+                font-size: 15px;
+                margin-bottom: 18px;
+                color: #2c3e50;
+                outline: none;
+            }
+
+                input[type="number"]:focus {
+                    border-color: #2980b9;
+                }
+
+            input[type="submit"] {
+                width: 100%;
+                padding: 12px;
+                background-color: #2980b9;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 15px;
+                cursor: pointer;
+            }
+
+                input[type="submit"]:hover {
+                    background-color: #1a6fa3;
+                }
+
+            .resultado {
+                margin-top: 24px;
+                padding: 20px;
+                border-radius: 8px;
+                text-align: center;
+            }
+
+                .resultado .etiqueta {
+                    font-size: 12px;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    opacity: 0.75;
+                    margin-bottom: 6px;
+                }
+
+                .resultado .imc-valor {
+                    font-size: 52px;
+                    font-weight: bold;
+                    margin: 6px 0;
+                }
+
+                .resultado .clasificacion {
+                    font-size: 18px;
+                    font-weight: bold;
+                    margin-bottom: 14px;
+                }
+
+            .recomendacion {
+                margin-top: 12px;
+                padding: 12px;
+                background-color: rgba(255,255,255,0.55);
+                border-radius: 6px;
+                font-size: 13px;
+                text-align: left;
+                line-height: 1.6;
+            }
+
+            .color-bajo {
+                background-color: #aed6f1;
+                color: #1a5276;
+            }
+
+            .color-normal {
+                background-color: #a9dfbf;
+                color: #1e8449;
+            }
+
+            .color-sobrepeso {
+                background-color: #f9e79f;
+                color: #7d6608;
+            }
+
+            .color-ob1 {
+                background-color: #f0b27a;
+                color: #784212;
+            }
+
+            .color-ob2 {
+                background-color: #f1948a;
+                color: #78281f;
+            }
+
+            .color-ob3 {
+                background-color: #e74c3c;
+                color: white;
+            }
+
+            .error {
+                color: #c0392b;
+                background-color: #fadbd8;
+                padding: 10px 14px;
+                border-radius: 6px;
+                margin-top: 12px;
+                font-size: 13px;
+            }
+
+            .divisor {
+                border: none;
+                border-top: 1px solid #ecf0f1;
+                margin: 24px 0;
+            }
+
+            .seccion-titulo {
+                font-size: 12px;
+                font-weight: bold;
+                color: #7f8c8d;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-bottom: 12px;
+            }
+
+            .tabla-referencia {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+            }
+
+                .tabla-referencia th {
+                    background-color: #2980b9;
+                    color: white;
+                    padding: 8px 10px;
+                    text-align: left;
+                }
+
+                .tabla-referencia td {
+                    padding: 7px 10px;
+                    border-bottom: 1px solid #ecf0f1;
+                    color: #2c3e50;
+                }
+
+                .tabla-referencia tr:last-child td {
+                    border-bottom: none;
+                }
+
+                .tabla-referencia tr:nth-child(even) td {
+                    background-color: #f7fafd;
+                }
+    </style>
+</head>
+<body>
+    <div class="encabezado">
+        <h1>Calculadora de IMC</h1>
+        <p>Indice de Masa Corporal</p>
+    </div>
+
+    <div class="tarjeta">
+        <form method="post">
+            <label for="Peso">Peso (kg):</label>
+            <input type="number" id="Peso" name="Peso" step="0.1" min="1"
+                   placeholder="Ej: 70" value="@Model.Peso" required />
+
+            <label for="Altura">Altura (centimetros):</label>
+            <input type="number" id="Altura" name="Altura" step="1" min="50" max="250"
+                   placeholder="Ej: 170" value="@Model.Altura" required />
+
+            <input type="submit" value="Calcular IMC" />
+        </form>
+
+        @if (!ModelState.IsValid)
+        {
+            <div class="error">Ingresa valores validos mayores a cero.</div>
+        }
+
+        @if (Model.Calculado && Model.IMC.HasValue)
+        {
+            string colorClase = Model.Clasificacion switch
+            {
+                "Peso Bajo" => "color-bajo",
+                "Peso Normal" => "color-normal",
+                "Sobrepeso" => "color-sobrepeso",
+                "Obesidad Grado I" => "color-ob1",
+                "Obesidad Grado II" => "color-ob2",
+                _ => "color-ob3"
+            };
+
+            <div class="resultado @colorClase">
+                <div class="etiqueta">Tu IMC</div>
+                <div class="imc-valor">@Model.IMC.Value.ToString("F2")</div>
+                <div class="clasificacion">@Model.Clasificacion</div>
+                <div class="recomendacion">
+                    <strong>Recomendacion:</strong><br />
+                    @Model.MensajeRecomendacion
+                </div>
+            </div>
+        }
+
+        <hr class="divisor" />
+
+        <div class="seccion-titulo">Tabla de clasificacion</div>
+        <table class="tabla-referencia">
+            <tr>
+                <th>Clasificacion</th>
+                <th>IMC</th>
+            </tr>
+            <tr><td>Peso Bajo</td><td>Menor a 18</td></tr>
+            <tr><td>Peso Normal</td><td>18 — 24.9</td></tr>
+            <tr><td>Sobrepeso</td><td>25 — 26.9</td></tr>
+            <tr><td>Obesidad Grado I</td><td>27 — 29.9</td></tr>
+            <tr><td>Obesidad Grado II</td><td>30 — 39.9</td></tr>
+            <tr><td>Obesidad Grado III</td><td>40 o mas</td></tr>
+        </table>
+    </div>
+</body>
+</html>
